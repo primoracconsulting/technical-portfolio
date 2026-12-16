@@ -1,7 +1,7 @@
 # Technology Stack
 
 > **Primorac Consulting — Technical Experience & Engineering Portfolio**  
-> **Document version:** 1.2 · Published 18 October 2026  
+> **Document version:** 1.3 · December 2026 review  
 > **Scope:** Professional engineering experience, hands-on prototypes, and technical studies. The technologies listed below have different histories and depths of use.
 
 ## Overview
@@ -45,8 +45,9 @@ An insurance Commission and Rewards System modernization project involved **eigh
 | **Apache Spark** | Professional engineering; prototypes | Migration batch processing, Spark SQL execution, distributed data transformations, partitioning and performance tuning. |
 | **Spark SQL** | Professional engineering | Schema conversion, multi-table joins, business-rule transformations, reconciliation, and source-to-target mapping. |
 | **Scala** | Professional engineering; prototypes; study | DB2 metadata tools, migration automation, connector-configuration generation, Spark transformations, and mathematical/algorithmic exercises. |
-| **Apache Spark Structured Streaming** | Professional engineering | Streaming-based migration orchestration/execution architecture and checkpointed processing within the migration framework. Personal contributions centred on architecture, Scala utilities, and transformation SQL; Java/Spring orchestration was implemented by another team developer. |
-| **Delta Lake / lakehouse techniques** | Hands-on prototype / ongoing engineering study | Bronze/Silver/Gold processing, validation, cleansing, and analytical pipeline experimentation in the LedgerLake project. |
+| **Apache Spark Structured Streaming** | Professional engineering; independent educational laboratory | Streaming-based migration orchestration/execution architecture and checkpointed processing within the migration framework. Personal contributions centred on architecture, Scala utilities, and transformation SQL; Java/Spring orchestration was implemented by another team developer. |
+| **Apache Iceberg** | Hands-on prototype | Canonical LedgerLake raw CDC ingestion through Kafka Connect and Spark/Scala incremental archive verification; see [LedgerLake](../projects/ledgerlake/README.md). |
+| **Delta Lake / lakehouse techniques** | Hands-on prototype / ongoing engineering study | Earlier separate Spark/Delta Bronze experiment; Silver and Gold are planned in LedgerLake. |
 | **Apache Flink** | Technical study | Streaming and SQL-based processing concepts; not presented as a deployed component of the documented SeaTunnel CDC cases. |
 
 **Engineering topics:** data-model transformation, selective caching, broadcast joins, JDBC fetch strategies, workload segmentation, incremental processing, restartability, and test-based reconciliation.
@@ -65,7 +66,7 @@ An insurance Commission and Rewards System modernization project involved **eigh
 
 **Selected technical example:** [Apache SeaTunnel CDC — Architecture, Testing and Planned Transformations](../examples/seatunnel-cdc/README.md).
 
-The SeaTunnel example uses **SeaTunnel 2.3.12**, **MySQL 8.4**, **PostgreSQL 18.1**, and, for Case 2, **Kafka 3.8.1**. Its documented tests ran locally. Cloud-based scale testing is the **next planned test phase**, not a completed result. A third case exploring multi-table CDC consolidation remains under design consideration.
+The SeaTunnel example uses **SeaTunnel 2.3.12**, **MySQL 8.4**, **PostgreSQL 18.1**, and, for Case 2, **Kafka 3.8.1**. Its documented tests ran locally. A comparative local workload using an adapted LedgerLake generator is proposed; cloud scale testing and a third multi-table consolidation case remain future options.
 
 ---
 
@@ -105,7 +106,7 @@ The SeaTunnel example uses **SeaTunnel 2.3.12**, **MySQL 8.4**, **PostgreSQL 18.
 
 **Scope distinction:** the large DB2-to-Aurora framework passed through local, CI/integration, and AWS-managed-service validation. The published case study does not assert an end-to-end production cutover or production-scale performance certification for that framework.
 
-**Planned work:** the independent SeaTunnel CDC prototype has **not** been tested on a cloud platform. Its next evaluation phase is planned to compare throughput, Kafka lag, CPU/memory use, Kafka partitions, checkpoint behavior, recovery, and data correctness under increased workloads.
+**Planned work:** the independent SeaTunnel CDC prototype has **not** been tested on a cloud platform. Its proposed next evaluation phase compares two architectures locally using a reusable workload, before optional cloud testing. Measurements include throughput, Kafka lag, CPU/memory use, checkpoint behavior, recovery and data correctness.
 
 ---
 
@@ -179,8 +180,11 @@ AI-assisted development tools are distinguished from the underlying engineering 
 | --- | --- | --- |
 | **Enterprise DB2 → PostgreSQL migration framework** | IBM DB2, Scala, Spark SQL, Debezium, Kafka, Kafka Connect, PostgreSQL staging, AWS managed services, Azure DevOps | Professional architecture and hands-on Scala/Spark SQL development; local, integration, and cloud testing; no full production cutover claimed for this framework. |
 | **Separate DB2 → Azure PostgreSQL migration** | IBM DB2, Azure PostgreSQL, SQL transformation, loading and data-integrity controls | Professional migration work including participation in production execution and cutover. |
-| **[Apache SeaTunnel CDC PoC](../examples/seatunnel-cdc/README.md)** | MySQL, Apache SeaTunnel, Kafka, PostgreSQL, Docker, Bash, Java 11 connector build | Local functional, failure/recovery, and benchmark testing; cloud scaling is planned. |
-| **LedgerLake** | Spark, Kafka, Debezium, PostgreSQL, Delta Lake, containerized components | Independent evolving data-engineering/lakehouse prototype; project-specific execution status is not asserted here. |
+| **[Apache SeaTunnel CDC PoC](../examples/seatunnel-cdc/README.md)** | MySQL, Apache SeaTunnel, Kafka, PostgreSQL, Docker, Bash, Java 11 connector build | Local functional, failure/recovery, and benchmark testing; comparative local workload evaluation proposed. |
+| **[LedgerLake](../projects/ledgerlake/README.md)** | Spark 3.5.9, Scala 2.12, Java 17, Kafka, Debezium, PostgreSQL, Apache Iceberg 1.12.0 | Local PoC with implemented source, CDC and incremental Bronze; recorded benchmarks; Silver next, Gold planned. Earlier Delta experiment archived. |
+| **[Modern Spark Streaming with Scala](../learning/spark-streaming/README.md)** | Spark 4.2.0, Scala 2.13.18, Java 17, sbt 1.12.15, Kafka broker 4.3.1 | Fifteen modern examples with bounded execution evidence; private book and audio deliverables. |
+| **[Db2 LUW DBA / HADR lab](../learning/db2-dba/README.md)** | Db2 LUW Community Edition 12.1.4.0, Linux, Docker Compose | Handbook, audio and documented manual lab; lab runtime acceptance not established. |
+| **[Reusable engineering tools](../projects/engineering-practices/README.md)** | SchemaCrawler, Eclipse ELK, Java/Scala, Maven, offline audio tooling | Metadata-driven ERD generation qualified for LedgerLake model; reusable audio workflow and engineering standards. |
 | **Mathematical and ML studies** | Scala, Breeze, Spark MLlib, Python and other libraries | Educational implementations and adaptations; provenance and execution evidence belong to each individual example. |
 
 ## Documentation boundaries

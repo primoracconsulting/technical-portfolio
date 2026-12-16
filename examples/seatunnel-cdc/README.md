@@ -96,9 +96,9 @@ The local test environment used **Ubuntu Desktop 24.04 LTS**, an **AMD Ryzen 9**
 
 The Case 2 benchmark results below therefore describe one local PoC setup and must not be extrapolated into cloud capacity or production SLAs.
 
-### Next planned test phase — Cloud evaluation and scaling
+### Proposed next phase — Reusable workload and comparative performance
 
-**The next planned testing phase is to run Cases 1 and 2 on a cloud platform** and evaluate their behavior under larger and varied workloads. The cloud provider, deployment topology and test dataset sizes are **not yet selected**.
+**Proposed December 2026 direction:** retain Cases 1 and 2 as the verified functional baseline, then adapt the synthetic workload generator from [LedgerLake](../../projects/ledgerlake/README.md) to create a comparable workload for both MySQL source configurations. The generator is currently API-driven for a PostgreSQL-backed financial source; a suitable MySQL-compatible source adapter/API and mappings must be designed and tested. Keep the existing deterministic small fixtures for functional regression. First measure a controlled local workload; cloud evaluation is a later option. No adaptation, new run, or cloud deployment is claimed.
 
 The planned measurements are:
 
@@ -109,9 +109,9 @@ The planned measurements are:
 - **Checkpoints and recovery:** checkpoint duration and stability, restart/resume behavior and convergence after interruptions.
 - **Data correctness:** complete source/target comparison at each tested workload.
 
-Results will be recorded separately from the existing local test baseline, including cloud instance types, resource allocations, configuration, workload definitions and measured values.
+Use the same synthetic schema, operation mix, seed, workload pacing and verification contract in both cases. Record source transaction rate and actual CDC event rate separately; compare end-to-end lag/latency, catch-up, resources and full source/target integrity under normal and restart conditions. Repeat runs and preserve configurations. Cloud instance types and topology would be recorded if that optional phase proceeds. Results will be recorded separately from the existing local baseline.
 
-**Status: Planned; no cloud deployment, execution, scalability measurements or performance conclusions are reported in this document.**
+**Status: Proposed; no new comparative benchmark or cloud result is reported.**
 
 ### Runtime isolation
 
@@ -391,7 +391,7 @@ If this design proceeds, the tests should verify:
 6. **Restart and replay:** checkpoint recovery and, where Kafka is used, retained-event replay converge to the same reference result.
 7. **Verification:** compare all derived row values against an independently calculated SQL reference result, not only job state or row counts.
 
-**Design decision pending:** whether to proceed with the invoice example, a synthetic `fintran` / `payment` / `payment_due` model, or another small model with the same parent/child transformation requirements. Neither the exact schema nor the implementation technology is finalized.
+**Design decision pending:** whether to proceed with the invoice example, a synthetic `fintran` / `payment` / `payment_due` model, or another small model with the same parent/child transformation requirements. Neither the exact schema nor the implementation technology is finalized. As of December 2026, this design remains deferred pending the comparative workload direction.
 
 ---
 
@@ -413,7 +413,7 @@ If this design proceeds, the tests should verify:
 - Automatic job recovery under every failure condition.
 - Transparent schema evolution in the current Kafka-mediated path.
 - Replay beyond Kafka's configured retention.
-- Production-scale throughput certification or cloud scalability results; cloud scaling tests are the **next planned testing phase**.
+- Production-scale throughput certification or cloud scalability results; comparative local workload testing is proposed before optional cloud evaluation.
 - A working or tested implementation of Case 3.
 - Public availability of the complete private PoC source or historical runtime artifacts.
 
