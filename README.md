@@ -10,6 +10,20 @@ This repository documents professional engineering experience, selected developm
 
 The purpose is to demonstrate both **real-world engineering experience** and **continuing technical learning** through practical work.
 
+## Recent engineering milestones — October–December 2026
+
+The latest independent work connects established database engineering experience with modern streaming, repeatable testing, and financial lakehouse architecture.
+
+| Workstream | Milestone | Current scope |
+| --- | --- | --- |
+| [LedgerLake](projects/ledgerlake/README.md) | Transaction API, synthetic workload, CDC, and incremental Bronze archive | Local PoC; Silver is the next layer, Gold planned |
+| [Apache SeaTunnel CDC](examples/seatunnel-cdc/README.md) | Two implemented and locally tested CDC architectures; targeted Kafka connector correction | Functional PoC complete within recorded scope; larger workload evaluation proposed |
+| [Modern Spark Streaming with Scala](learning/spark-streaming/README.md) | 15 modern implementations, 183 recorded tests, 30 modernized lessons, and a nearly seven-hour audio course | Private educational/lab work; editorial and distribution review pending |
+| [Db2 LUW DBA](learning/db2-dba/README.md) | DBA handbook, 25 audio chapters, and practical laboratory guides | Private learning material; lab runtime acceptance not established |
+| [Reusable engineering practices and tools](projects/engineering-practices/README.md) | Metadata-driven ERD generation, reusable audio tooling, evidence-oriented engineering workflow | Qualified for specific use cases; broader generalization planned |
+
+The portfolio distinguishes local runtime observations, offline verification, historical evidence, and planned work. Implementation repositories and private educational materials are not distributed here.
+
 ---
 
 ## 1. Professional Background
@@ -69,39 +83,45 @@ Long-term experience with IBM DB2, PostgreSQL, Oracle, and related enterprise pl
 
 ## 3. Engineering Projects and Technical Prototypes
 
-This section presents selected projects, prototypes, and development experiments. Their documentation and validation status vary; detailed descriptions will distinguish verified outcomes from work in progress.
+### LedgerLake — financial data engineering and lakehouse laboratory
+
+A local proof of concept for generating synthetic financial and telemetry data, capturing changes, preserving raw event history, and building a medallion architecture.
+
+The source workload generator, transaction API, PostgreSQL, Debezium/Kafka Connect, Kafka and native Apache Iceberg Bronze ingestion are implemented. An incremental Spark/Scala archive strategy has documented performance and exact delta verification. The local Bronze phase is complete in its tested scope; unified orchestration/recovery work remains in progress. Silver is the next implementation milestone; Gold and analytics will follow.
+
+[Architecture, measured results, test levels and roadmap](projects/ledgerlake/README.md).
 
 ### Apache SeaTunnel CDC
 
-Practical investigation of data pipelines using Apache SeaTunnel, MySQL, PostgreSQL, Kafka, and Docker Compose.
+Two independently configured and locally tested MySQL-to-PostgreSQL pipelines: direct CDC and Kafka-mediated CDC. The work includes deterministic snapshot/DML verification, supported restart and recovery, Kafka replay, independent consumers, a targeted checkpoint/offset-management correction, timestamp fidelity and isolated performance tests.
 
-Topics include snapshot processing, Change Data Capture, streaming pipelines, connector configuration, checkpointing, and recovery behaviour.
+A proposed next phase would adapt the LedgerLake synthetic workload generator for repeatable comparative performance tests. Existing cloud evaluation and multi-table consolidation ideas are longer-term options, not completed work.
 
-The work includes independently configured demonstrations and an evolving CDC proof-of-concept project.
+[Architecture, testing, connector correction and next steps](examples/seatunnel-cdc/README.md).
 
-Technical documentation and selected configuration/test excerpts: [Apache SeaTunnel CDC — Architecture, Testing and Planned Transformations](examples/seatunnel-cdc/README.md).
+### Modern Spark Streaming with Scala — foundations
 
-### LedgerLake
+A modern independent laboratory, companion to a private educational modernization project: 15 Scala application examples using pinned Spark, Kafka, Avro, event-time windows, watermarks and joins, supported by regression and integration evidence. The six-chapter book and audio course are private working deliverables.
 
-An evolving data engineering and lakehouse demonstration project exploring transactional data generation, data integration, distributed processing, and analytical data architectures.
+[Learning materials, implementation baseline and test evidence](learning/spark-streaming/README.md).
 
-Technologies and architectural components include Java, Spring Boot, PostgreSQL, Apache Spark, Delta Lake, and containerized development environments.
+### Db2 LUW DBA refresher and HADR laboratory
 
-### Spark and Delta Lake — Medallion Architecture
+An English technical handbook and audio course consolidating production DBA concepts, SQL and performance work, backup/recovery, HADR, and operational scenarios. The independent manual Docker-based HADR lab is documented, with runtime qualification still separate.
 
-Practical Java/Spark experimentation with Bronze, Silver, and Gold data-processing layers.
+[Handbook, audio course and lab scope](learning/db2-dba/README.md).
 
-Topics include data validation, cleansing, deduplication, quarantine handling, transformations, and aggregated analytical outputs.
+### Reusable engineering practices and tools
+
+Metadata-driven schema-to-ERD generation, reusable audio-course tooling, disciplined AI-assisted engineering, deterministic automation and documented acceptance criteria.
+
+[Engineering workflow and reusable tools](projects/engineering-practices/README.md).
 
 ### Mathematical Models in Scala
 
-Practical work adapting mathematical modelling examples from Python-oriented educational material into Scala.
-
-Examples include Linear Discriminant Analysis (LDA) and Principal Component Analysis (PCA), using Scala, sbt, and Breeze.
+Practical work adapting mathematical modelling examples from Python-oriented educational material into Scala. Examples include Linear Discriminant Analysis (LDA) and Principal Component Analysis (PCA), using Scala, sbt, and Breeze.
 
 The emphasis is on understanding mathematical algorithms, working with numerical libraries, adapting implementations, and exploring data generation, model training, and prediction workflows.
-
-*Detailed project documentation, technical decisions, and implementation status will be provided in dedicated portfolio documents.*
 
 ---
 
@@ -181,7 +201,7 @@ The following technologies represent professional experience, development activi
 | Distributed processing | Apache Spark, Spark SQL, Spark MLlib, Apache Flink |
 | Data integration | Apache Kafka, Kafka Connect, Debezium, Apache SeaTunnel |
 | Machine learning and numerical computing | scikit-learn, TensorFlow, Keras, Breeze, KNIME |
-| Analytical and graph technologies | Delta Lake, Neo4j, GraphX |
+| Analytical and graph technologies | Apache Iceberg, Delta Lake, Neo4j, GraphX |
 | Development tools | IntelliJ IDEA, Jupyter, Maven, sbt, Git |
 | Infrastructure | Linux, Docker, Docker Compose |
 | Cloud platforms | AWS, Microsoft Azure |
@@ -219,7 +239,7 @@ Similarly, professional project descriptions distinguish personal engineering co
 
 ## 7. Selected Code Examples
 
-The first documented technical example is [Apache SeaTunnel CDC — Architecture, Testing and Planned Transformations](examples/seatunnel-cdc/README.md). It summarizes the two locally tested CDC architectures, configuration and testing excerpts, engineering limitations, and the planned Case 3 design.
+A documented technical example is [Apache SeaTunnel CDC — Architecture, Testing and Planned Transformations](examples/seatunnel-cdc/README.md). It summarizes the two locally tested CDC architectures, configuration and testing excerpts, engineering limitations, and the planned Case 3 design.
 
 Additional self-contained code examples may be added later to illustrate technical concepts and engineering practices.
 
@@ -241,9 +261,9 @@ Proprietary client implementations, confidential business information, and copyr
 
 The portfolio is being developed around four complementary areas:
 
-**Engineering Projects** — Professional architecture experience, independent development projects, technical prototypes, and testing approaches.
+**Engineering Projects** — [LedgerLake](projects/ledgerlake/README.md), [SeaTunnel CDC](examples/seatunnel-cdc/README.md), professional architecture experience and [reusable engineering practices](projects/engineering-practices/README.md).
 
-**Learning & Experiments** — Algorithms, mathematical techniques, educational studies, practical investigations, and a central Books & References catalogue.
+**Learning & Experiments** — [Db2 DBA](learning/db2-dba/README.md), [Modern Spark Streaming with Scala](learning/spark-streaming/README.md), algorithms, mathematical techniques and a future Books & References catalogue.
 
 **Technology Stack** — [Programming languages, frameworks, databases, infrastructure, and development environments](technology-stack/README.md).
 
